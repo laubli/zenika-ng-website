@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Menu } from './menu/menu';
 import { ProductCard } from './product-card/product-card';
@@ -16,7 +16,7 @@ export class App {
     this.isHovered = !this.isHovered;
   }
   title = 'my first component';
-  products: Product[] = [
+  products = signal<Product[]>([
   {
     "id": "welsch",
     "title": "Coding the welsch",
@@ -49,16 +49,18 @@ export class App {
     "price": 19,
     "stock": 2
   }
-];
+]);
 
-  total = 0;
+  total = signal<number>(0);
   addToBasket(product: Product): void {
-    this.total += product.price;
-    product.stock--;
+    this.total.set(this.total() + product.price);
+    this.products.update((products) =>
+      products.map((p) => (p.id === product.id ? { ...p, stock: p.stock - 1 } : p)),
+    );
   }
-
-  get hasProductsInStock(): boolean {
-    return this.products.some(product => product.stock > 0);
-  }
+  
+  hasProductsInStock = computed<boolean>(() => {
+    return this.products().some(product => product.stock > 0);
+  });
 
 }

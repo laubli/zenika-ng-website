@@ -33,10 +33,10 @@ describe('App', () => {
 
   it('should update the total when "addToBasket" class method is called (Class testing)', () => {
     
-    expect(fixture.componentInstance.total).toBe(0);  
+    expect(fixture.componentInstance.total()).toBe(0);  
     const button = fixture.debugElement.query(By.directive(ProductCard)).nativeElement.querySelector('button');
     button.click();
-    expect(fixture.componentInstance.total).toBe(20);
+    expect(fixture.componentInstance.total()).toBe(20);
   });  
     
   it ('should update the total when a product emits the "addToBasket" event (DOM testing)', () => {
@@ -55,13 +55,13 @@ describe('App', () => {
   });
 
   it('should should decrease the stock of the product added to the basket', () => {
-    expect(fixture.componentInstance.products[0].stock).toBe(2);
+    expect(fixture.componentInstance.products()[0].stock).toBe(2);
     const productCards = fixture.debugElement.queryAll(By.directive(ProductCard));
     productCards[0].componentInstance.addToBasket.emit(
       productCards[0].componentInstance.product()
     );
     fixture.detectChanges();    
-    expect(fixture.componentInstance.products[0].stock).toBe(1);
+    expect(fixture.componentInstance.products()[0].stock).toBe(1);
   });
 
   it('should not display products whose stock is empty', () => {
