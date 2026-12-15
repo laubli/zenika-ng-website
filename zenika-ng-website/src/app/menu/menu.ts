@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
+import { BasketService } from '../basket/basket.service';
 
 @Component({
   imports: [],
@@ -7,4 +8,6 @@ import { Component } from '@angular/core';
   templateUrl: './menu.html',
 })
 export class Menu {
+  basketService = inject(BasketService);
+  numberOfItems = computed<number>(() => this.basketService.items().length);
 }
