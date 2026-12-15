@@ -39,7 +39,7 @@ describe('App', () => {
   it('sould display the products', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelectorAll('app-product-card').length).toBe(1);
-    expect(compiled.querySelectorAll('app-product-card')[0].textContent).toContain('Coding the welsch');
+    expect(compiled.querySelectorAll('app-product-card')[0].textContent).toContain('CODING THE WELSCH');
   });
    
   it('should not display products whose stock is empty', () => {

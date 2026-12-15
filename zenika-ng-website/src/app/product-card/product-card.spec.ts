@@ -1,13 +1,21 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ProductCard } from './product-card';
+import { DEFAULT_CURRENCY_CODE, LOCALE_ID } from '@angular/core';
+import { CurrencyPipe, UpperCasePipe } from '@angular/common';
+import { registerLocaleData } from "@angular/common";
+import localeFr from "@angular/common/locales/fr";
 
+registerLocaleData(localeFr);
 describe('ProductCard', () => {
   let component: ProductCard;
   let fixture: ComponentFixture<ProductCard>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ProductCard],
+      imports: [ProductCard, CurrencyPipe, UpperCasePipe],
+      providers: [
+    { provide: LOCALE_ID, useValue: "fr" },
+    { provide: DEFAULT_CURRENCY_CODE, useValue: "EUR" }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ProductCard);
@@ -43,12 +51,13 @@ describe('ProductCard', () => {
 
   it('should display the product title', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('small')?.textContent).toContain('title test');
+    expect(compiled.querySelector('small')?.textContent).toContain('TITLE TEST');
   });
 
   it('should display the product price', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('p')?.textContent).toContain('20 €');
+    expect(compiled.querySelector('p')?.textContent).toContain('20,00');
+    expect(compiled.querySelector('p')?.textContent).toContain('€');
   });
 
   it('should emit addToBasket event with the given product when the button is clicked', () => {
