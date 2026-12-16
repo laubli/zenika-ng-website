@@ -1,11 +1,11 @@
 <div class="card h-100 text-center" [class.text-bg-warning]="product().stock === 1">
     <img class="card-img-top" src="{{ product().photo }}" alt="Product image" />
     <div class="card-header">
-        <small >{{ product().title | uppercase }}</small>
+        <small >{{ product().description }}</small>
     </div>
     <div class="card-body">
         <h3 class="h6 card-title">
-            <a routerLink="/product/{{ product().id }}" class="card-link">{{ product().description }}</a>
+            <a routerLink="/product/{{ product().id }}" class="card-link">{{ product().title | uppercase }}</a>
         </h3>
         <p class="card-text">{{ product().price | currency }}</p>
         <button class="btn btn-primary" (click)="addToBasket.emit(product())">Ajoutez au panier</button>

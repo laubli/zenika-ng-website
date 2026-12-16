@@ -1,45 +1,42 @@
-import { Component, inject, signal } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
+import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { APP_TITLE } from '../app.token';
+import { BasketService } from '../basket/basket.service';
 import { CatalogService } from './catalog.service';
 import { Product } from './product/product';
-import { BasketService } from '../basket/basket.service';
 import { ProductCard } from '../product-card/product-card';
-import { APP_TITLE } from '../app.token';
-import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [ProductCard, RouterLink],
   selector: 'app-catalog',
-  styleUrl: './catalog.css',
   templateUrl: './catalog.html',
+  imports: [CurrencyPipe, RouterLink, ProductCard],
 })
-export class Catalog {    
+export class Catalog {
+  private catalogService = inject(CatalogService);
+
+  private basketService = inject(BasketService);
+
   appTitle = inject(APP_TITLE);
 
-  catalogService = inject(CatalogService);
-  basketService = inject(BasketService);
-
   products = this.catalogService.products;
-  hasError = signal(false);
+
+  hasProductsInStock = this.catalogService.hasProductsInStock;
+
+  total = this.basketService.total;
+
+  isHovered = false;
 
   constructor() {
-    this.catalogService.fetchProducts().subscribe({
-      error: () => this.hasError.set(true)
-    });
-    this.basketService.fetchBasket().subscribe({
-      error: () => this.hasError.set(true)
-    });
+    this.catalogService.fetchProducts().subscribe();
+    this.basketService.fetchBasket().subscribe();
   }
 
-  addToBasket(product: Product): void {
-    this.basketService.addItem(product.id).subscribe({
-      error: () => this.hasError.set(true)
-    });
-    this.catalogService.decreaseStock(product.id);
-  }
-
-  isHovered: boolean = false;
-
-  toggleIsHovered(): void {
+  toggleIsHovered() {
     this.isHovered = !this.isHovered;
+  }
+
+  addToBasket({ id }: Product) {
+    this.basketService.addItem(id).subscribe(() => this.catalogService.decreaseStock(id));
   }
 }

@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { BasketItem } from '../basket/basket-item';
 import { BasketService } from '../basket/basket.service';
 import { BasketStubService } from '../basket/basket.stub.service';
@@ -7,11 +8,11 @@ import { Menu } from './menu';
 describe('Menu', () => {
   let component: Menu;
   let fixture: ComponentFixture<Menu>;
-  
+
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [Menu],
-      providers: [{ provide: BasketService, useClass: BasketStubService }],
+      providers: [provideRouter([]), { provide: BasketService, useClass: BasketStubService }],
     });
     fixture = TestBed.createComponent(Menu);
     component = fixture.componentInstance;

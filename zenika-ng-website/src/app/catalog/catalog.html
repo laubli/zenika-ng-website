@@ -1,23 +1,30 @@
-<header (mouseenter)="toggleIsHovered()" (mouseleave)="toggleIsHovered()" class="p-4 mb-4 rounded-3" [class.bg-info]="isHovered">
-    <h1>{{ appTitle }}</h1>
-    <p>Votre panier s'élève à {{ basketService.total() }} €</p>
-    <p class="mb-0"><a routerLink="/basket" class="btn btn-primary btn-large">Voir mon panier</a></p>
+<header
+  class="p-4 mb-4 rounded-3"
+  (mouseenter)="toggleIsHovered()"
+  (mouseleave)="toggleIsHovered()"
+  [class.bg-info]="isHovered"
+>
+  <h1>{{ appTitle }}</h1>
+
+  <p>Votre panier s'élève à {{ total() | currency }}</p>
+
+  <p class="mb-0"><a class="btn btn-primary btn-large" routerLink="/basket">Voir mon panier</a></p>
 </header>
 
-<h2 class="h4">Catalogue</h2>
+<div class="mb-3 d-flex flex-row align-items-center justify-content-between">
+  <h2 class="mb-0 me-3 h4">Catalogue</h2>
+</div>
 
 @if (products()) {
-    @if (catalogService.hasProductsInStock()) {
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
-            @for (product of catalogService.products(); track product.id) {
-                @if(product.stock > 0) {
-                    <div class="col">
-                        <app-product-card [product]="product" (addToBasket)="addToBasket($event)" />
-                    </div>
-                }
-            }
-        </div>
-    } @else {
-        <h6>Désolé, notre stock est vide !</h6>
-    } 
-} 
+  @if (hasProductsInStock()) {
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+      @for (product of products(); track product.id) {
+        @if (product.stock) {
+          <app-product-card class="col" [product]="product" (addToBasket)="addToBasket($event)" />
+        }
+      }
+    </div>
+  } @else {
+    <p class="fst-italic text-secondary">Désolé, notre stock est vide !</p>
+  }
+}

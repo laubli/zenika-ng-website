@@ -1,7 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 import { Observable, of } from 'rxjs';
-import { Product } from './product/product';
 import { CatalogService } from './catalog.service';
+import { Product } from './product/product';
 
 @Injectable()
 export class CatalogStubService implements Partial<CatalogService> {
