@@ -1,9 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
 import { BasketService } from './basket.service';
 import { CurrencyPipe } from '@angular/common';
+import { CheckoutForm } from './checkout-form/checkout-form';
 
 @Component({
-  imports: [CurrencyPipe],
+  imports: [CurrencyPipe, CheckoutForm],
   selector: 'app-basket',
   styleUrl: './basket.css',
   templateUrl: './basket.html',
