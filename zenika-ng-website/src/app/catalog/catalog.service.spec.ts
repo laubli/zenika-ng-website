@@ -1,6 +1,6 @@
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { Product } from '../product/product';
+import { Product } from './product/product';
 import { CatalogService } from './catalog.service';
 
 describe('CatalogService', () => {
@@ -48,7 +48,7 @@ describe('CatalogService', () => {
     });
 
     it('should update products with the received products when the http call succeed', () => {
-      expect(service.products()).toEqual([]);
+      expect(service.products()).toBe(undefined);
 
       const responseProducts: Product[] = [
         { id: 't-shirt', title: 't-shirt', price: 10, description: '', photo: '', stock: 2 },
@@ -72,13 +72,13 @@ describe('CatalogService', () => {
         { id: 'sweatshirt', title: 'sweatshirt', price: 20, description: '', photo: '', stock: 3 },
       ]);
 
-      expect(service.products()[0].stock).toBe(2);
+      expect(service.products()?.[0].stock).toBe(2);
 
       // When
       service.decreaseStock('welsch');
 
       // Then
-      expect(service.products()[0].stock).toBe(1);
+      expect(service.products()?.[0].stock).toBe(1);
     });
 
     it('should not decrease the product stock when stock is empty', () => {
@@ -88,22 +88,22 @@ describe('CatalogService', () => {
         { id: 'sweatshirt', title: 'sweatshirt', price: 20, description: '', photo: '', stock: 3 },
       ]);
 
-      expect(service.products()[0].stock).toBe(2);
+      expect(service.products()?.[0].stock).toBe(2);
 
       // When
       service.decreaseStock('welsch');
       // Then
-      expect(service.products()[0].stock).toBe(1);
+      expect(service.products()?.[0].stock).toBe(1);
 
       // When
       service.decreaseStock('welsch');
       // Then
-      expect(service.products()[0].stock).toBe(0);
+      expect(service.products()?.[0].stock).toBe(0);
 
       // When
       service.decreaseStock('welsch');
       // Then
-      expect(service.products()[0].stock).toBe(0);
+      expect(service.products()?.[0].stock).toBe(0);
     });
   });
 });

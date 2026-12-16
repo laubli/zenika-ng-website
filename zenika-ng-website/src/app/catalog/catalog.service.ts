@@ -1,5 +1,5 @@
 import { computed, inject, Injectable, signal } from "@angular/core";
-import { Product } from "../product/product";
+import { Product } from "./product/product";
 import { HttpClient } from "@angular/common/http";
 import { tap } from "rxjs/internal/operators/tap";
 import { Observable } from "rxjs/internal/Observable";
@@ -10,7 +10,7 @@ import { Observable } from "rxjs/internal/Observable";
 export class CatalogService {
     private httpClient = inject(HttpClient);
 
-    private _products = signal<Product[]>([]);
+    private _products = signal<Product[] | undefined>(undefined);
     products = this._products.asReadonly();
 
     fetchProducts(): Observable<Product[]> {
@@ -20,12 +20,12 @@ export class CatalogService {
     }
     
     hasProductsInStock = computed<boolean>(() => {
-        return this.products().some(product => product.stock > 0);
+        return (this.products() ?? []).some(product => product.stock > 0);
     });
 
     decreaseStock(productId: string): void {
         this._products.update((products) =>
-        products.map((p) => 
+        (products ?? []).map((p) => 
             (p.id === productId  && p.stock > 0 ? { ...p, stock: p.stock - 1 } : p)),
         );
     }

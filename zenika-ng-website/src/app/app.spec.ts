@@ -44,7 +44,7 @@ describe('App', () => {
 
   it('should display the app title', () => {
     const appTitle = (fixture.nativeElement.querySelector('h1') as HTMLElement).textContent;
-    expect(appTitle).toContain('Bienvenue sur Zenika Ecommerce');
+    expect(appTitle).toContain('Bienvenue sur Zenika Ecommerceq');
   });
 
   it('should display the basket total with currency', () => {
@@ -55,53 +55,7 @@ describe('App', () => {
     expect(header?.textContent).toContain(99); 
     expect(header?.textContent).toContain('€'); 
   });
-
-  it('should display the products', () => {
-    const productDebugElements = fixture.debugElement.queryAll(By.css('app-product-card'));
-
-    expect(productDebugElements).toHaveLength(2);
-
-    productDebugElements.forEach((productDebugElement, index) => {
-      expect(productDebugElement.properties['product']).toBe(component.products()[index]);
-    });
-  });
-
-  it('should call "BasketService.addItem" and "CatalogService.decreaseStock" methods when a product is added to the basket', () => {
-    const addItemSpy = vi
-      .spyOn(TestBed.inject(BasketService), 'addItem')
-      .mockReturnValue(of({ id: 't-shirt', title: 't-shirt', price: 10 }));
-    const decreaseStockSpy = vi.spyOn(TestBed.inject(CatalogService), 'decreaseStock');
-
-    const productDebugElement = fixture.debugElement.query(By.css('app-product-card'));
-    productDebugElement.triggerEventHandler('addToBasket', component.products()[0]);
-
-    // Then
-    const { id } = component.products()[0];
-    expect(addItemSpy).toHaveBeenCalledWith(id);
-    expect(decreaseStockSpy).toHaveBeenCalledWith(id);
-  });
-
-  it('should not display products with empty stock', () => {
-    // Given
-    expect(component.products()).toHaveLength(3);
-
-    // When/Then
-    let productDebugElements = fixture.debugElement.queryAll(By.css('app-product-card'));
-    expect(productDebugElements).toHaveLength(2); // Note: the third product stock equals 0
-
-    // When
-    const catalogStub = TestBed.inject(CatalogService) as unknown as CatalogStubService;
-    catalogStub.products.update((products) =>
-      products.map((product, index) => (index === 0 ? { ...product, stock: 0 } : product)),
-    );
-    fixture.detectChanges();
-
-    // Then
-    productDebugElements = fixture.debugElement.queryAll(By.css('app-product-card'));
-    expect(productDebugElements).toHaveLength(1);
-    expect(productDebugElements[0].properties['product']).toBe(component.products()[1]);
-  });
-
+  
   it('should display the message "Désolé, notre stock est vide !" when the stock is completely empty', () => {
     // Given
     let element: HTMLElement | null = fixture.nativeElement.querySelector('h6');

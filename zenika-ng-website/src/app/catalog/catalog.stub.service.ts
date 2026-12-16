@@ -1,6 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 import { Observable, of } from 'rxjs';
-import { Product } from '../product/product';
+import { Product } from './product/product';
 import { CatalogService } from './catalog.service';
 
 @Injectable()

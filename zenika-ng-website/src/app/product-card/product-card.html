@@ -5,7 +5,7 @@
     </div>
     <div class="card-body">
         <h3 class="h6 card-title">
-            <a class="card-link">{{ product().description }}</a>
+            <a routerLink="/product/{{ product().id }}" class="card-link">{{ product().description }}</a>
         </h3>
         <p class="card-text">{{ product().price | currency }}</p>
         <button class="btn btn-primary" (click)="addToBasket.emit(product())">Ajoutez au panier</button>
