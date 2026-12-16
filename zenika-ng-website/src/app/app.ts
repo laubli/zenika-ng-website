@@ -18,12 +18,26 @@ export class App {
   catalogService = inject(CatalogService);
   basketService = inject(BasketService);
   isHovered: boolean = false;
+
+  products = this.catalogService.products;
+  items = this.basketService.items;
+  hasError = signal(false);
+  constructor() {
+    this.catalogService.fetchProducts().subscribe({
+      error: () => this.hasError.set(true)
+    });
+    this.basketService.fetchBasket().subscribe({
+      error: () => this.hasError.set(true)
+    });
+  }
+
   toggleIsHovered(): void {
     this.isHovered = !this.isHovered;
   }
-  title = 'my first component';
   addToBasket(product: Product): void {
-    this.basketService.addItem({ ...product });
+    this.basketService.addItem(product.id).subscribe({
+      error: () => this.hasError.set(true)
+    });
     this.catalogService.decreaseStock(product.id);
   }
 }

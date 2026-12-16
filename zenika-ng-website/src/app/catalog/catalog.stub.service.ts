@@ -1,30 +1,22 @@
-import { Injectable, signal, computed } from "@angular/core";
-import { CatalogService } from "./catalog.service";
-import { Product } from "../product/product";
+import { Injectable, signal } from '@angular/core';
+import { Observable, of } from 'rxjs';
+import { Product } from '../product/product';
+import { CatalogService } from './catalog.service';
 
-// Note: do not use `{ providedIn: "root" }` metadata
-// because the stub will be provided manually in our tests.
 @Injectable()
 export class CatalogStubService implements Partial<CatalogService> {
-   products = signal<Product[]>([
-    {
-        "id": "welsch",
-        "title": "Coding the welsch",
-        "description": "Tee-shirt col rond - Homme",
-        "photo": "/assets/coding-the-welsch.jpg",
-        "price": 20,
-        "stock": 2
-    }  
-    ]);
-    
-    hasProductsInStock = computed<boolean>(() => {
-        return this.products().some(product => product.stock > 0);
-    });
+  products = signal<Product[]>([
+    { id: 'ID_1', title: 'TITLE_1', description: 'DESC_1', photo: 'PHOTO_1', price: 3, stock: 2 },
+    { id: 'ID_2', title: 'TITLE_2', description: 'DESC_2', photo: 'PHOTO_2', price: 2, stock: 1 },
+    { id: 'ID_3', title: 'TITLE_3', description: 'DESC_3', photo: 'PHOTO_3', price: 1, stock: 0 },
+  ]);
 
-    decreaseStock(productId: string): void {
-        this.products.update((products) =>
-        products.map((p) => 
-            (p.id === productId  && p.stock > 0 ? { ...p, stock: p.stock - 1 } : p)),
-        );
-    }
+  hasProductsInStock = signal(true);
+
+  fetchProducts(): Observable<Product[]> {
+    return of(this.products());
+  }
+
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-empty-function
+  decreaseStock(productId: string) {}
 }

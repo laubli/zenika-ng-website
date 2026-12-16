@@ -1,23 +1,21 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Menu } from './menu';
-import { BasketStubService } from '../basket/basket.stub.service';
+import { BasketItem } from '../basket/basket-item';
 import { BasketService } from '../basket/basket.service';
+import { BasketStubService } from '../basket/basket.stub.service';
+import { Menu } from './menu';
 
 describe('Menu', () => {
   let component: Menu;
   let fixture: ComponentFixture<Menu>;
-  let basketService: BasketService;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
+  
+  beforeEach(() => {
+    TestBed.configureTestingModule({
       imports: [Menu],
-      providers: [{provide: BasketService, useClass: BasketStubService}],
-    }).compileComponents();
-
+      providers: [{ provide: BasketService, useClass: BasketStubService }],
+    });
     fixture = TestBed.createComponent(Menu);
     component = fixture.componentInstance;
-    await fixture.whenStable();
-    basketService = TestBed.inject(BasketService);
+    fixture.detectChanges();
   });
 
   it('should create', () => {
@@ -25,9 +23,16 @@ describe('Menu', () => {
   });
 
   it('should display the number of items', () => {
-    basketService.addItem({ id: '1', title: 'Product 1', price: 10 });
+    // Given
+    let numberOfItems = (fixture.nativeElement as HTMLElement).querySelector('.badge')?.textContent;
+    expect(numberOfItems).toContain(0);
+
+    // When
+    (TestBed.inject(BasketService) as unknown as BasketStubService).items.set([{} as BasketItem, {} as BasketItem]);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('span')?.textContent).toContain('1');
+
+    // Then
+    numberOfItems = (fixture.nativeElement as HTMLElement).querySelector('.badge')?.textContent;
+    expect(numberOfItems).toContain(2);
   });
 });
